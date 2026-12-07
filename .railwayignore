@@ -1,0 +1,4 @@
+*.py
+cogs/
+__pycache__/
+requirements.txt

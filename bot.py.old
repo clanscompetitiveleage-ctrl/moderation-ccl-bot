@@ -1,0 +1,64 @@
+import sys
+# Workaround para Python 3.14 - módulo audioop faltante
+try:
+    import audioop
+except ImportError:
+    from unittest.mock import MagicMock
+    sys.modules['audioop'] = MagicMock()
+
+import discord
+from discord.ext import commands
+import os
+from dotenv import load_dotenv
+import sqlite3
+from datetime import datetime, timedelta
+from cogs.utils import parse_time
+
+# Cargar variables de entorno
+load_dotenv()
+TOKEN = os.getenv('DISCORD_TOKEN')
+
+# Validar que el token exista
+if not TOKEN:
+    raise ValueError("❌ Error: DISCORD_TOKEN no está configurado en .env")
+
+# Crear el bot
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+bot = commands.Bot(command_prefix=',', intents=intents, case_insensitive=True, help_command=None)
+
+# Inicializar base de datos
+def init_db():
+    conn = sqlite3.connect('warns.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS warnings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            guild_id INTEGER NOT NULL,
+            reason TEXT NOT NULL,
+            date TEXT NOT NULL,
+            moderator_id INTEGER NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+@bot.event
+async def on_ready():
+    print(f'{bot.user} se ha conectado a Discord!')
+    init_db()
+    
+    # Cargar Cogs (excluir utils.py que no es un Cog)
+    for filename in os.listdir('./cogs'):
+        if filename.endswith('.py') and filename not in ['__init__.py', 'utils.py']:
+            try:
+                await bot.load_extension(f'cogs.{filename[:-3]}')
+                print(f'✅ Cog cargado: {filename}')
+            except Exception as e:
+                print(f'❌ Error al cargar {filename}: {str(e)}')
+
+# Ejecutar el bot
+if __name__ == '__main__':
+    bot.run(TOKEN)

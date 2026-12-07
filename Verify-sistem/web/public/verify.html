@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Duels Clans - Roblox Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0099ff 0%, #001a4d 50%, #ff1744 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+            padding: 50px;
+            border: 3px solid #0099ff;
+            backdrop-filter: blur(10px);
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .sword-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            color: #0099ff;
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0099ff 0%, #ff1744 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #555;
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #0099ff;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #0099ff;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff1744;
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0099ff 0%, #ff1744 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 153, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.1) 0%, rgba(0, 153, 255, 0.05) 100%);
+            color: #0066cc;
+            border: 2px solid #0099ff;
+            display: block;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.1) 0%, rgba(255, 23, 68, 0.05) 100%);
+            color: #cc0000;
+            border: 2px solid #ff1744;
+            display: block;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ff1744;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.1) 0%, rgba(255, 23, 68, 0.05) 100%);
+            border-left: 5px solid #0099ff;
+            border-right: 5px solid #ff1744;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .info-box strong {
+            color: #0099ff;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .code-display {
+            background: linear-gradient(135deg, rgba(0, 153, 255, 0.05) 0%, rgba(255, 23, 68, 0.05) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+            border: 2px dashed #0099ff;
+            display: none;
+        }
+
+        .code-display .label {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .code-display .code {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0099ff 0%, #ff1744 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="sword-emoji">⚔️</div>
+            <h1>DUELS CLANS</h1>
+            <p>Roblox Account Verification</p>
+        </div>
+
+        <div class="info-box">
+            <strong>🔐 How it works:</strong><br>
+            1. Copy your verification code below<br>
+            2. Add it to your Roblox biography<br>
+            3. Enter your username below and we'll verify automatically
+        </div>
+
+        <div id="codeBox" style="display: none; background: linear-gradient(135deg, rgba(0, 153, 255, 0.15) 0%, rgba(255, 23, 68, 0.1) 100%); padding: 20px; border-radius: 10px; margin-bottom: 25px; text-align: center; border: 2px solid #0099ff;">
+            <div style="color: #666; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">📝 Your Verification Code:</div>
+            <div id="codeDisplay" style="font-size: 32px; font-weight: bold; font-family: 'Courier New', monospace; color: #0099ff; letter-spacing: 2px; margin-bottom: 15px; word-break: break-all;">-</div>
+            <button type="button" id="copyCodeBtn" style="background: linear-gradient(135deg, #0099ff 0%, #ff1744 100%); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;">📋 Copy Code</button>
+        </div>
+
+        <form id="verifyForm">
+            <div class="form-group">
+                <label for="robloxUsername">🎮 Roblox Username</label>
+                <input 
+                    type="text" 
+                    id="robloxUsername" 
+                    name="robloxUsername" 
+                    placeholder="Enter your Roblox username"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <div class="button-content">
+                    <span id="buttonText">⚔️ Verify Account</span>
+                    <div class="spinner" id="spinner"></div>
+                </div>
+            </button>
+        </form>
+
+        <div id="autoCheckStatus" style="display: none; margin-top: 15px; padding: 15px; background: linear-gradient(135deg, rgba(0, 153, 255, 0.1) 0%, rgba(255, 23, 68, 0.05) 100%); border-radius: 10px; text-align: center; font-size: 14px; color: #0099ff; font-weight: 500;">
+            ⏳ Checking for code in bio...
+        </div>
+
+        <div id="profileLinkBox" style="display: none; margin-top: 15px; padding: 15px; background: linear-gradient(135deg, rgba(0, 153, 255, 0.15) 0%, rgba(255, 23, 68, 0.1) 100%); border-radius: 10px; text-align: center; border: 2px solid #0099ff;">
+            <div style="color: #666; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">📝 Edit Your Bio:</div>
+            <a id="profileLink" href="#" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #0099ff 0%, #ff1744 100%); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s;">
+                🔗 Go to Roblox Profile
+            </a>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        // ⚔️ ANTI-DEVELOPER TOOLS: Prevent F12, DevTools, and inspection
+        document.addEventListener('keydown', (e) => {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I (Windows/Linux)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+C (Inspect)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Prevent right-click context menu
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            return false;
+        });
+
+        // Disable DevTools keyboard shortcuts (additional layer)
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Get verification code from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const userId = urlParams.get('userId');
+        let autoCheckInterval = null;
+
+        if (!code) {
+            showError('Invalid verification link. Please use the link from Discord. (Missing code)');
+        } else if (!userId) {
+            showError('Invalid verification link. Please use the link from Discord. (Missing user ID - try clicking the button again)');
+        } else {
+            // Display the code in the code box
+            console.log('✅ Verification code loaded:', code, 'User ID:', userId);
+            document.getElementById('codeDisplay').textContent = code;
+            document.getElementById('codeBox').style.display = 'block';
+            
+            // Add copy to clipboard functionality
+            document.getElementById('copyCodeBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                navigator.clipboard.writeText(code).then(() => {
+                    const btn = document.getElementById('copyCodeBtn');
+                    const originalText = btn.textContent;
+                    btn.textContent = '✅ Copied!';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                    }, 2000);
+                }).catch(() => {
+                    alert('Could not copy code. Please copy manually.');
+                });
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('verifyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const robloxUsername = document.getElementById('robloxUsername').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('spinner');
+
+            if (!robloxUsername) {
+                showError('Please enter your Roblox username.');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            spinner.style.display = 'block';
+
+            try {
+                // First, get the Roblox user ID
+                console.log('🔍 Looking up Roblox user:', robloxUsername);
+                const userLookupResponse = await fetch(`/api/roblox/lookup/${robloxUsername}`);
+                const userLookupData = await userLookupResponse.json();
+
+                if (!userLookupData.success || !userLookupData.userId) {
+                    showError(`❌ Roblox user "${robloxUsername}" not found. Please check the spelling and try again.`);
+                    submitBtn.disabled = false;
+                    spinner.style.display = 'none';
+                    return;
+                }
+
+                const robloxId = userLookupData.userId;
+                console.log('✅ Found Roblox ID:', robloxId);
+
+                // Show profile link
+                const profileLink = document.getElementById('profileLink');
+                profileLink.href = `https://www.roblox.com/users/${robloxId}/profile`;
+                document.getElementById('profileLinkBox').style.display = 'block';
+
+                // Start auto-detection
+                console.log('Starting auto-detection for:', robloxUsername);
+                document.getElementById('autoCheckStatus').style.display = 'block';
+
+                // Start polling to check if code is in bio
+                let checkAttempts = 0;
+                const maxAttempts = 60; // 5 minutes with 5-second intervals
+
+                autoCheckInterval = setInterval(async () => {
+                    checkAttempts++;
+                    console.log(`Auto-check attempt ${checkAttempts}/${maxAttempts}`);
+
+                    try {
+                        const checkResponse = await fetch('/api/verify/check-bio', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                code,
+                                robloxUsername
+                            })
+                        });
+
+                        const checkData = await checkResponse.json();
+
+                        if (checkData.codeInBio) {
+                            console.log('✅ Code found in bio! Completing verification...');
+                            clearInterval(autoCheckInterval);
+                            document.getElementById('autoCheckStatus').style.display = 'none';
+                            document.getElementById('profileLinkBox').style.display = 'none';
+
+                            // Code found, now do final validation
+                            const validateResponse = await fetch('/api/verify/validate', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    code,
+                                    userId,
+                                    robloxUsername
+                                })
+                            });
+
+                            const validateData = await validateResponse.json();
+
+                            if (validateResponse.ok && validateData.success) {
+                                showSuccess('✅ Verification completed successfully! You can close this window.');
+                                document.getElementById('verifyForm').style.display = 'none';
+                            } else {
+                                showError(validateData.error || 'An error occurred during verification.');
+                                submitBtn.disabled = false;
+                                spinner.style.display = 'none';
+                            }
+                        } else if (checkAttempts >= maxAttempts) {
+                            console.log('❌ Timeout: Code not found in bio after 5 minutes');
+                            clearInterval(autoCheckInterval);
+                            document.getElementById('autoCheckStatus').style.display = 'none';
+                            
+                            showError(`❌ Code \`${code}\` is not in your Roblox biography.\n\nMake sure to:\n1. Click "Go to Roblox Profile" button above\n2. Edit your biography\n3. Paste the code: \`${code}\`\n4. Save and this page will auto-detect it`);
+
+                            submitBtn.disabled = false;
+                            spinner.style.display = 'none';
+                        }
+                    } catch (error) {
+                        console.error('Error during auto-check:', error);
+                    }
+                }, 5000); // Check every 5 seconds
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Connection error. Please try again.');
+                submitBtn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        });
+
+        function showSuccess(message) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = 'message success';
+        }
+
+        function showError(message) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = 'message error';
+        }
+    </script>
+</body>
+</html>
+
